@@ -40,11 +40,14 @@
       <div class="hero-actions"><a class="button button--light" href="./shop.html">Explore our rice <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="text-link" href="#story">Discover Tahar</a></div>
       <div class="hero-facts">
         <div class="hero-fact"><strong><span class="hero-count-number" x-text="products.length"></span><small class="hero-count-note"><i>and counting</i></small></strong><span>Basmati varieties</span></div>
-        <div class="hero-fact"><strong>1 · 5 · 30</strong><span>Kilo pack sizes</span></div>
+        <div class="hero-fact"><strong>1 · 5 · 10 · 30</strong><span>Kilo pack sizes</span></div>
       </div>
     </div>
     <div class="hero-art">
-      <div class="arch"><div class="arch-inner" data-hero-slider><img class="hero-slide is-active" src="/images/rice-1.webp" alt="Steam rising from a pot as a hand holds freshly cooked basmati rice" width="640" height="960" fetchpriority="high" draggable="false"><img class="hero-slide" src="/images/rice-2.webp" alt="A hand rinsing long-grain basmati rice in a steel bowl of water" width="736" height="1104" draggable="false"><img class="hero-slide" src="/images/rice-3.webp" alt="Basmati grains falling onto a heap of rice against a dark backdrop" width="657" height="1000" draggable="false"><img class="hero-slide" src="/images/rice-4.webp" alt="Basmati rice with cardamom, bay leaf, cinnamon and star anise" width="650" height="975" draggable="false"><img class="hero-slide" src="/images/rice-5.webp" alt="Soft cooked rice being folded with a wooden paddle" width="735" height="1103" draggable="false"></div></div>
+      <div class="arch"><div class="arch-inner hero-video-frame" data-hero-video>
+        <video class="hero-video" src="/images/video.mp4" poster="/images/video-poster.jpg" autoplay muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-label="Basmati rice being rinsed, measured and cooked" width="480" height="854"></video>
+        <span class="hero-video-veil" aria-hidden="true"></span>
+      </div></div>
       <span class="hero-note" aria-hidden="true"></span>
     </div>
   </div>
@@ -114,7 +117,7 @@
   <div class="intro-story-block">
     <h3>A range with a reason.</h3>
     <p>
-      Every kitchen has its own rhythm, and every recipe calls for a different kind of grain. Rather than offering one variety for every occasion, Tahar brings together eight basmati choices, each selected to complement different cooking styles, textures and everyday needs.
+      Every kitchen has its own rhythm, and every recipe calls for a different kind of grain. Rather than offering one variety for every occasion, Tahar brings together fourteen basmati choices, each selected to complement different cooking styles, textures and everyday needs.
     </p>
 
     <ul class="intro-bullets">
@@ -126,6 +129,12 @@
       <li><strong>Moti Mogra</strong> – A shorter-grain option with generous expansion for family meals and larger households.</li>
       <li><strong>Nawabi Mogra</strong> – Another shorter-grain choice, suited to generous family meals and larger households.</li>
       <li><strong>Everyday Basmati</strong> – Made for pulao, with slender grains that take in whole spices and ghee while staying light, fluffy and separate.</li>
+      <li><strong>Biryani Special</strong> – Long, slender grains chosen for biryani, staying separate through layering and dum.</li>
+      <li><strong>Pulav</strong> – Fragrant basmati for pulao that takes in whole spices and ghee and stays fluffy.</li>
+      <li><strong>Super Dubar</strong> – Dependable everyday basmati with good aroma and consistent texture.</li>
+      <li><strong>Super Tibar</strong> – Slender grains that cook up light and separate, for family meals and guests alike.</li>
+      <li><strong>Mogra</strong> – Shorter grains with generous expansion, good value for everyday family meals.</li>
+      <li><strong>Mini Mogra</strong> – Small, fragrant grains that give generous portions for kitchens that cook in quantity.</li>
     </ul>
   </div>
 
@@ -135,7 +144,7 @@
       From a simple pot of rice on a weekday to an elaborate celebration dish, there is a suitable variety close at hand. Whether you need slender grains for pulao, basmati that stands up to dum cooking, or a dependable choice for regular family meals, Tahar makes choosing rice a more thoughtful experience.
     </p>
     <p>
-      With 1 kg, 5 kg and 30 kg packs across the collection, there is flexibility for every kind of kitchen – whether you are trying a new variety or stocking up for a busy household.
+      With 1 kg, 5 kg, 10 kg and 30 kg packs across the collection, there is flexibility for every kind of kitchen – whether you are trying a new variety or stocking up for a busy household.
     </p>
   </div>
 
@@ -286,27 +295,17 @@
 </script>
 <script>
 (function(){
-  var root=document.querySelector('[data-hero-slider]');if(!root)return;
-  var slides=[].slice.call(root.querySelectorAll('.hero-slide'));
-  slides.forEach(function(s){if(s.decode)s.decode().catch(function(){})});
-  var cur=0,timer=null,DELAY=2000,reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function go(n){
-    if(n===cur)return;
-    slides.forEach(function(s){s.classList.remove('is-prev')});
-    slides[cur].classList.remove('is-active');slides[cur].classList.add('is-prev');
-    cur=n;
-    slides[cur].classList.add('is-active');
-  }
-  function next(){go((cur+1)%slides.length)}
-  function start(){stop();if(!reduce)timer=setInterval(next,DELAY)}
-  function stop(){clearInterval(timer);timer=null}
-  root.addEventListener('mouseenter',stop);
-  root.addEventListener('mouseleave',start);
-  document.addEventListener('visibilitychange',function(){document.hidden?stop():start()});
-  var sx=null;
-  root.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
-  root.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>40){go((cur+(dx<0?1:slides.length-1))%slides.length);start()}});
-  start();
+  var frame=document.querySelector('[data-hero-video]');if(!frame)return;
+  var v=frame.querySelector('video');if(!v)return;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  v.muted=true;
+  function play(){var p=v.play();if(p&&p.catch)p.catch(function(){})}
+  v.addEventListener('playing',function(){frame.classList.add('is-playing')});
+  if(reduce){v.removeAttribute('autoplay');v.pause();frame.classList.add('is-playing');return}
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting&&!document.hidden?play():v.pause()})},{threshold:.15}).observe(frame);
+  }else{play()}
+  document.addEventListener('visibilitychange',function(){document.hidden?v.pause():play()});
 })();
 </script>
 </body>

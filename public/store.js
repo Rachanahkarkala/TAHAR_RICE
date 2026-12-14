@@ -513,6 +513,10 @@ applyShopifyCart(remoteCart) {
     // ========================================
 
     money(amount) {
+      if (amount === null || amount === undefined || amount === "" || isNaN(Number(amount))) {
+        return "";
+      }
+
       return "₹" +
         Number(amount).toLocaleString("en-IN");
     },
@@ -830,7 +834,8 @@ function shopPage() {
             this.selectedSizes[product.id];
         }) || product.sizes[0];
 
-        return selected ? selected.price : 0;
+        var price = selected ? selected.price : null;
+        return price === null || price === undefined ? Infinity : price;
       };
 
       if (this.sort === "price-low") {
@@ -840,8 +845,12 @@ function shopPage() {
       }
 
       if (this.sort === "price-high") {
+        var highPrice = (product) => {
+          var price = activePrice(product);
+          return price === Infinity ? -Infinity : price;
+        };
         list = list.slice().sort(
-          (a, b) => activePrice(b) - activePrice(a)
+          (a, b) => highPrice(b) - highPrice(a)
         );
       }
 
@@ -964,7 +973,7 @@ function productPage() {
     },
 
     get currentPrice() {
-      return this.selected?.price || 0;
+      return this.selected?.price ?? null;
     },
 
 

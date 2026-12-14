@@ -193,6 +193,7 @@
     );
 
     const problems = [];
+    const warnings = [];
 
     const mappedProducts = localProducts.map(localProduct => {
       if (
@@ -213,11 +214,19 @@
       );
 
       if (!remoteProduct) {
-        problems.push(
+        // Not in Shopify yet (e.g. a newly added variant):
+        // show it on the site, but keep every pack unpurchasable.
+        warnings.push(
           `Product not found in Shopify: ${localProduct.name}`
         );
 
-        return localProduct;
+        return {
+          ...localProduct,
+          sizes: localProduct.sizes.map(size => ({
+            ...size,
+            availableForSale: false
+          }))
+        };
       }
 
       const remoteVariants =
@@ -234,11 +243,11 @@
         });
 
         if (!remoteVariant) {
-          problems.push(
+          warnings.push(
             `${localProduct.name}: variant not found for ${localSize.size}`
           );
 
-          return localSize;
+          return { ...localSize, availableForSale: false };
         }
 
         return {
@@ -267,16 +276,22 @@
         // Preserve existing local content.
         descriptionHtml: remoteProduct.descriptionHtml || "",
 
-        // Use Shopify image when available;
-        // otherwise retain the supplied Tahar image.
+            // Prefer the site's transparent pack cutouts so every card matches.
         image:
-          remoteProduct.featuredImage?.url ||
           localProduct.image ||
+          remoteProduct.featuredImage?.url ||
           "",
 
         sizes: mappedSizes
       };
     });
+
+    if (warnings.length > 0) {
+      console.warn(
+        "Tahar products not yet connected to Shopify (shown as unavailable):\n- " +
+        warnings.join("\n- ")
+      );
+    }
 
     // Prevent incomplete mappings from being used.
     if (problems.length > 0) {
