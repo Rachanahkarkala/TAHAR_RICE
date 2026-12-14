@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Explore Tahar's range of basmati rice varieties in 1 kg, 5 kg and 30 kg packs.">
+<meta name="description" content="Explore Tahar's range of basmati rice varieties in 1 kg, 5 kg, 10 kg and 30 kg packs.">
 <meta name="theme-color" content="#3E4938">
 <title>Our Rice — Tahar</title>
 <link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -44,7 +44,7 @@
         <div class="filter-title">Rice variety</div>
         <div class="filter-list"><label><input type="radio" name="variety" value="all" x-model="categoryFilter"> All varieties</label><template x-for="p in products" :key="p.id"><label><input type="radio" name="variety" :value="p.id" x-model="categoryFilter"><span x-text="p.category"></span></label></template></div>
         <div class="filter-title">Pack size</div>
-        <div class="filter-list"><label><input type="radio" name="size" value="all" :checked="sizeFilter === 'all'" @change="applySizeFilter('all')"> All sizes</label><label><input type="radio" name="size" value="1 kg" :checked="sizeFilter === '1 kg'" @change="applySizeFilter('1 kg')"> 1 kg</label><label><input type="radio" name="size" value="5 kg" :checked="sizeFilter === '5 kg'" @change="applySizeFilter('5 kg')"> 5 kg</label><label><input type="radio" name="size" value="30 kg" :checked="sizeFilter === '30 kg'" @change="applySizeFilter('30 kg')"> 30 kg</label></div>
+        <div class="filter-list"><label><input type="radio" name="size" value="all" :checked="sizeFilter === 'all'" @change="applySizeFilter('all')"> All sizes</label><label><input type="radio" name="size" value="1 kg" :checked="sizeFilter === '1 kg'" @change="applySizeFilter('1 kg')"> 1 kg</label><label><input type="radio" name="size" value="5 kg" :checked="sizeFilter === '5 kg'" @change="applySizeFilter('5 kg')"> 5 kg</label><label><input type="radio" name="size" value="10 kg" :checked="sizeFilter === '10 kg'" @change="applySizeFilter('10 kg')"> 10 kg</label><label><input type="radio" name="size" value="30 kg" :checked="sizeFilter === '30 kg'" @change="applySizeFilter('30 kg')"> 30 kg</label></div>
       </div>
     </aside>
     <section>
