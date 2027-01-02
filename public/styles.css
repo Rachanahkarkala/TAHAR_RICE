@@ -1080,19 +1080,19 @@ img{display:block;max-width:100%}
 /* ---------- Product card: pack <-> closeup toggle ---------- */
 .product-media{position:relative;overflow:hidden}
 .product-media-extra{position:absolute;inset:0;pointer-events:none}
+.product-media .product-visual{transition:transform .55s var(--ease)}
+.product-media.is-closeup .product-visual{transform:translateX(-100%)}
 .product-closeup{
   position:absolute;inset:0;z-index:3;display:block;overflow:hidden;
-  opacity:0;visibility:hidden;pointer-events:none;
-  transition:opacity .45s var(--ease),visibility 0s linear .45s;
+  visibility:hidden;pointer-events:none;transform:translateX(100%);
+  transition:transform .55s var(--ease),visibility 0s linear .55s;
 }
 .product-closeup img{
   display:block;width:100%;height:100%;object-fit:cover;
   object-position:var(--fx,50%) var(--fy,50%);
-  transform:scale(calc(var(--zoom,1.2) * 1.06));transform-origin:var(--fx,50%) var(--fy,50%);
-  transition:transform 1.1s var(--ease);
+  transform:scale(var(--zoom,1.2));transform-origin:var(--fx,50%) var(--fy,50%);
 }
-.product-media.is-closeup .product-closeup{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .45s var(--ease),visibility 0s}
-.product-media.is-closeup .product-closeup img{transform:scale(var(--zoom,1.2))}
+.product-media.is-closeup .product-closeup{visibility:visible;pointer-events:auto;transform:none;transition:transform .55s var(--ease),visibility 0s}
 .media-arrow{
   position:absolute;z-index:5;top:50%;width:34px;height:34px;margin-top:-17px;padding:0;
   display:grid;place-items:center;border-radius:50%;cursor:pointer;pointer-events:auto;
@@ -1106,7 +1106,7 @@ img{display:block;max-width:100%}
 .media-arrow:focus-visible{outline:2px solid var(--forest);outline-offset:2px}
 .media-next{right:12px}
 .media-prev{left:12px}
-@media(prefers-reduced-motion:reduce){.product-closeup,.product-closeup img{transition:none}}
+@media(prefers-reduced-motion:reduce){.product-media .product-visual,.product-closeup,.product-media.is-closeup .product-closeup{transition:none}}
 
 /* =========================================================
    TAHAR FINAL PRESENTATION REFINEMENTS
@@ -1293,15 +1293,6 @@ img{display:block;max-width:100%}
 }
 
 
-/* ---------- Product cards: closeup fades in on hover (arrows remain only for touch screens) ---------- */
-@media (hover:hover) and (pointer:fine){
-  .media-arrow{display:none !important}
-  .product-closeup{transition:opacity .7s cubic-bezier(.22,.61,.36,1),visibility 0s linear .7s}
-  .product-closeup img{transform:scale(calc(var(--zoom,1.2) * 1.08));transition:transform 1.4s cubic-bezier(.22,.61,.36,1)}
-  .product-media:hover .product-closeup{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .7s cubic-bezier(.22,.61,.36,1),visibility 0s}
-  .product-media:hover .product-closeup img{transform:scale(var(--zoom,1.2))}
-}
-
 /* Move ONLY the hero heading down */
 .hero .hero-copy > h1.display {
     position: relative !important;
@@ -1401,3 +1392,15 @@ a.fk-button:hover{background:#1c5fce;border-color:#1c5fce}
 .fk-button--large{flex:1;min-height:54px;font-size:13px}
 @media (max-width:600px){.fk-button{gap:6px;padding:0 8px;font-size:10.5px;letter-spacing:.03em}.fk-mark{width:17px;height:17px}}
 .detail-buy{margin-top:22px}
+
+/* ---------- Product gallery: nutrition & cooking information slide ---------- */
+.detail-gallery .detail-gallery-slide--info{position:relative;padding:0;background:#fff}
+.detail-gallery .detail-gallery-slide--info a{position:absolute;inset:8px 8px 42px;cursor:zoom-in}
+.detail-gallery .detail-gallery-slide--info img{position:absolute;inset:0;width:100% !important;height:100% !important;max-width:none !important;max-height:none;object-fit:contain !important;transform:none !important;filter:none !important}
+.detail-gallery .detail-gallery-arrows.is-info{align-items:flex-end;padding-bottom:6px}
+
+/* ---------- Contact page ---------- */
+.contact-main{padding-block:clamp(48px,7vw,96px);text-align:center}
+.contact-about{margin-bottom:28px;font-size:17px}
+.contact-options{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.contact-address{margin-top:22px;color:var(--text-soft);overflow-wrap:anywhere}
