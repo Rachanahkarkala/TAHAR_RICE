@@ -112,8 +112,8 @@ function createTaharStore() {
       var featuredOrder = [
         "traditional",
         "premium",
-        "rozanna",
-        "everyday"
+        "pulav",
+        "biryani-special"
       ];
       return featuredOrder
         .map((id) => this.products.find((product) => product.id === id))
@@ -145,6 +145,29 @@ function createTaharStore() {
 
         this.selectedSizes[product.id] = (listed || product.sizes[0]).size;
       });
+    },
+
+
+    // ========================================
+    // 30 KG PACKS: ORDERED DIRECTLY, NOT ON FLIPKART
+    // ========================================
+
+    isBulk(size) {
+      return size === "30 kg";
+    },
+
+    contactLink(product) {
+      return "/contact.html" + (product ? "?rice=" + encodeURIComponent(product.id) : "");
+    },
+
+    // A 30 kg click opens the contact page; other sizes are just selected.
+    chooseSize(product, size) {
+      if (this.isBulk(size)) {
+        window.location.href = this.contactLink(product);
+        return false;
+      }
+      this.selectedSizes[product.id] = size;
+      return true;
     },
 
 
@@ -340,6 +363,30 @@ function shopPage() {
 
 
 // ==========================================
+// CONTACT PAGE
+// ==========================================
+
+function contactPage() {
+  return {
+    menuOpen: false,
+    rice: null,
+
+    init() {
+      var id = new URLSearchParams(window.location.search).get("rice");
+      this.rice = (window.TAHAR_PRODUCTS || []).find(function (product) {
+        return product.id === id;
+      }) || null;
+    },
+
+    get mailLink() {
+      var subject = "30 kg order" + (this.rice ? ": " + this.rice.name : "");
+      return "mailto:customercare@jpsglobalrice.com?subject=" + encodeURIComponent(subject);
+    }
+  };
+}
+
+
+// ==========================================
 // PRODUCT DETAIL PAGE
 // ==========================================
 
@@ -381,10 +428,33 @@ function productPage() {
     // Product image gallery state.
     galleryIndex: 0,
 
+    // Pack, cooked rice, then nutrition & cooking info.
+    get gallerySlides() {
+      var slides = ["Pack image"];
+      if (this.product?.galleryImage) slides.push("Cooked rice image");
+      if (this.product?.infoImage) slides.push("Nutrition and cooking information");
+      return slides;
+    },
+
+    infoMissing: false,
+
+    // Lets an image be added later as .png, .jpeg or .jpg.
+    tryNextInfoImage(img) {
+      var base = this.product.infoImage.replace(/\.(png|jpe?g)$/i, "");
+      var tried = Number(img.dataset.tried || 0);
+      var extensions = ["png", "jpeg", "jpg"];
+      if (tried >= extensions.length) {
+        this.infoMissing = true;
+        return;
+      }
+      img.dataset.tried = tried + 1;
+      img.src = base + "." + extensions[tried];
+    },
+
     scrollGalleryTo(index) {
       var track = this.$refs.galleryTrack;
       if (!track) return;
-      var total = this.product?.galleryImage ? 2 : 1;
+      var total = this.gallerySlides.length;
       this.galleryIndex = (index + total) % total;
       track.scrollTo({
         left: track.clientWidth * this.galleryIndex,
